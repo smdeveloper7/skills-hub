@@ -18,7 +18,7 @@ npm i -g github:smdeveloper7/skills-hub
 
 ```text
 skills-hub/
-├── capabilities/      # [Capability Uplift] 외부 기술 및 도구 가이드 (external.json 참조, Git 제외)
+├── capabilities/      # [Capability Uplift] 범용 기술 및 도구 가이드 (external.json 참조, Git 제외)
 ├── preferences/       # [Encoded Preference] 직접 관리하는 업무 워크플로우 (Git 관리)
 ├── overlays/          # capabilities 원본 위에 덧붙이는 추가 규칙 (<스킬명>.md를 sync 시 LOCAL.md로 복사)
 ├── providers/         # 연결할 에이전트 설정 (<id>.json 파일 추가만으로 확장)
@@ -32,7 +32,7 @@ skills-hub/
 
 | 구분 | 역할 | Git 추적 |
 | :--- | :--- | :---: |
-| `capabilities/` | 외부 공개 스킬이 설치되는 폴더 (`install`, `update` 명령으로 관리) | X |
+| `capabilities/` | 범용 기술 및 도구 가이드가 설치되는 폴더 (`install`, `update` 명령으로 관리) | X |
 | `preferences/` | 직접 작성해 관리하는 업무 워크플로우 스킬 (`config.example.json` 템플릿 포함) | O |
 | `overlays/` | 외부 스킬 원본을 수정하지 않고 추가 규칙만 덧붙이는 폴더 | O |
 | `providers/` | 에이전트별 경로 정의 (`antigravity.json`, `claude.json`, `codex.json`, `agents.json`) | O |
@@ -85,7 +85,7 @@ skills-hub import <스킬명>         # 로컬 스킬을 preferences/로 통합 
 | `nipa-billing` | AI 구독 결제내역 수집, 엑셀 업데이트, 회신 ZIP 생성 | `nipa-billing.json` |
 | `notion-todo` | Notion 할일 및 루틴 DB 조회, 추가, 동기화, 중복 정리 | `notion-todo.json` |
 
-### `capabilities/` (외부 공개 기술 가이드, 15개, `external.json` 참조)
+### `capabilities/` (범용 기술 및 도구 가이드, 15개, `external.json` 참조)
 | 스킬명 | 설명 | 출처 |
 | :--- | :--- | :--- |
 | `anatomy` | 기술 개념을 아이소메트릭 SVG 도식으로 시각화 | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) |
