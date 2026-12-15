@@ -1,0 +1,7 @@
+{
+  "NIPA_DIR": "/path/to/project-root",
+  "LANGWATCH_ENDPOINT": "https://<your-langwatch-host>",
+  "LANGWATCH_API_KEY": "",
+  "LANGWATCH_TARGET_PROJECT": "project_<your-target-project-id>",
+  "LANGWATCH_DATASET_URL_TEMPLATE": "https://<your-langwatch-host>/<project-slug>/datasets/{id}"
+}

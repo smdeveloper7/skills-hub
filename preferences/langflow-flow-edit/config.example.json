@@ -1,0 +1,8 @@
+{
+  "LANGFLOW_DEV_BASE": "https://<your-langflow-dev-host>",
+  "LANGFLOW_DEV_API_KEY": "",
+  "LANGFLOW_PROD_BASE": "https://<your-langflow-prod-host>",
+  "LANGFLOW_PROD_API_KEY": "",
+  "LANGWATCH_ENDPOINT": "https://<your-langwatch-host>",
+  "LANGWATCH_API_KEY": ""
+}

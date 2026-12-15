@@ -1,0 +1,10 @@
+{
+  "id": "agents",
+  "label": "AGENTS",
+  "name": "Agents Standard",
+  "order": 4,
+  "enabled": true,
+  "globalPath": "~/.agents/skills",
+  "projectPath": ".agents/skills",
+  "reserved": []
+}

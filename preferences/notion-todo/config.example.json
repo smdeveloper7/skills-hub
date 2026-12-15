@@ -1,0 +1,15 @@
+{
+  "todo_data_source": "collection://<your-todo-data-source-id>",
+  "default_template_page": "<your-template-page-id>",
+  "default_project_url": "https://app.notion.com/<your-default-project-id>",
+  "default_project_name": "<project-name>",
+  "today_page": "<your-today-page-id>",
+  "views": {
+    "today": "view://<today-view-id>",
+    "this_week": "view://<this-week-view-id>",
+    "this_month": "view://<this-month-view-id>"
+  },
+  "routine_items_data_source": "collection://<your-routine-items-id>",
+  "routine_logs_data_source": "collection://<your-routine-logs-id>",
+  "gitlab_mr_base": "https://<your-gitlab-host>/<group>/<project-prefix>"
+}

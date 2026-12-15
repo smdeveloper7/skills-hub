@@ -1,0 +1,17 @@
+{
+  "name": "skills-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-platform AI agent skill manager (capabilities / preferences / overlays / providers)",
+  "bin": {
+    "skills-hub": "./bin/skills-hub.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/smdeveloper7/skills-hub.git"
+  }
+}

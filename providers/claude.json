@@ -1,0 +1,10 @@
+{
+  "id": "claude",
+  "label": "CLAUDE",
+  "name": "Claude Code",
+  "order": 2,
+  "enabled": true,
+  "globalPath": "~/.claude/skills",
+  "projectPath": ".claude/skills",
+  "reserved": [".trash", "synced"]
+}

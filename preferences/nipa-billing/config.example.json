@@ -1,0 +1,13 @@
+{
+  "baseDir": "/path/to/billing-root",
+  "excelFile": "billing_records.xlsx",
+  "targetYear": 2026,
+  "targetMonth": 12,
+  "profiles": [
+    {
+      "profileName": "example-profile",
+      "accountLabel": "example-account",
+      "services": ["claude", "chatgpt", "gemini"]
+    }
+  ]
+}

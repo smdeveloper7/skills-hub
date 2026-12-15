@@ -1,0 +1,11 @@
+{
+  "id": "antigravity",
+  "label": "AGY",
+  "name": "Antigravity",
+  "order": 1,
+  "enabled": true,
+  "globalPath": "~/.gemini/config/skills",
+  "projectPath": ".agents/skills",
+  "projectManifest": ".agents/skills.json",
+  "reserved": []
+}

@@ -1,0 +1,10 @@
+{
+  "id": "codex",
+  "label": "CODEX",
+  "name": "Codex",
+  "order": 3,
+  "enabled": true,
+  "globalPath": "~/.codex/skills",
+  "projectPath": ".agents/skills",
+  "reserved": [".system"]
+}

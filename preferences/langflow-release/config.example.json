@@ -1,0 +1,8 @@
+{
+  "infra_repo_dir": "/path/to/infra-repo",
+  "gitlab_pipeline_base": "https://<your-gitlab-host>/<group>/<infra-repo>/-/pipelines/new?ref=main&var[TARGET]=flow-release",
+  "projects": {
+    "wf3": { "name": "WF3 (dev)", "id": "<project-uuid>" },
+    "wf4": { "name": "WF4 (dev)", "id": "<project-uuid>" }
+  }
+}

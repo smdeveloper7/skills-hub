@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+node_modules/
+
+# Secrets & local configs (keep outside repo in ~/.secrets/skills/<name>.json)
+.env
+.env.*
+!.env.example
+*.local.json
+LOCAL.md
+
+# External capability skills managed via external.json (`skills-hub install`)
+capabilities/*
+!capabilities/.gitkeep

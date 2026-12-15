@@ -1,0 +1,88 @@
+{
+  "skills": [
+    {
+      "name": "anatomy",
+      "repo": "https://github.com/wheresryan22/anatomy.git",
+      "subpath": "."
+    },
+    {
+      "name": "chan-humanizer",
+      "repo": "https://github.com/holiday0726/chan-humanizer.git",
+      "subpath": "skills/chan-humanizer"
+    },
+    {
+      "name": "diagram-design",
+      "repo": "https://github.com/cathrynlavery/diagram-design.git",
+      "subpath": "skills/diagram-design"
+    },
+    {
+      "name": "drawio-skill",
+      "repo": "https://github.com/Agents365-ai/drawio-skill.git",
+      "subpath": "skills/drawio-skill"
+    },
+    {
+      "name": "find-skills",
+      "repo": "https://github.com/vercel-labs/skills.git",
+      "subpath": "skills/find-skills"
+    },
+    {
+      "name": "frontend-design",
+      "repo": "https://github.com/anthropics/skills.git",
+      "subpath": "skills/frontend-design",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+    },
+    {
+      "name": "hallmark",
+      "repo": "https://github.com/nutlope/hallmark.git",
+      "subpath": "skills/hallmark"
+    },
+    {
+      "name": "herdr",
+      "repo": "https://github.com/herdrdev/herdr.git",
+      "subpath": "skills/herdr"
+    },
+    {
+      "name": "humanizer",
+      "repo": "https://github.com/blader/humanizer.git",
+      "subpath": "."
+    },
+    {
+      "name": "impeccable",
+      "repo": "https://github.com/pbakaus/impeccable.git",
+      "subpath": ".agents/skills/impeccable",
+      "commit": "2fc5e1459efbbf06d92c7306517c286bf12490cf"
+    },
+    {
+      "name": "kami",
+      "repo": "https://github.com/tw93/Kami.git",
+      "subpath": "skills/kami"
+    },
+    {
+      "name": "officecli",
+      "url": "https://officecli.ai/SKILL.md",
+      "homepage": "https://github.com/iOfficeAI/OfficeCLI",
+      "requires": {
+        "cmd": "officecli",
+        "install": "irm https://d.officecli.ai/install.ps1 | iex"
+      }
+    },
+    {
+      "name": "product-design",
+      "repo": "https://github.com/mblode/agent-skills.git",
+      "subpath": "skills/product-design",
+      "commit": "f0b5cd4fc28a3598ecc01a8e480ea64c8a92d0c3"
+    },
+    {
+      "name": "ui-design",
+      "repo": "https://github.com/mblode/agent-skills.git",
+      "subpath": "skills/ui-design",
+      "commit": "f0b5cd4fc28a3598ecc01a8e480ea64c8a92d0c3"
+    },
+    {
+      "name": "ui-verification",
+      "repo": "https://github.com/mblode/agent-skills.git",
+      "subpath": "skills/ui-verification",
+      "commit": "f0b5cd4fc28a3598ecc01a8e480ea64c8a92d0c3"
+    }
+  ]
+}
