@@ -2,6 +2,13 @@
 
 Antigravity, Claude Code, Codex, Agents 표준(`.agents`) 등 여러 AI 코딩 도구의 스킬을 한 곳에서 관리하는 저장소입니다. Windows, macOS, Linux에서 동작합니다.
 
+## 동작 구조
+
+![skills-hub 동작 구조](docs/architecture.svg)
+
+기본 기능은 스킬을 한 곳에 모아 각 에이전트에 링크하는 일입니다.
+외부 API 키 없이 동작하며, 스킬 수가 많아졌을 때만 선택 기능인 스킬 탐색 도우미(Graph Router)를 켜서 필요한 스킬을 그래프로 찾을 수 있습니다.
+
 ## 빠른 시작
 
 ```bash
@@ -23,6 +30,8 @@ skills-hub/
 ├── overlays/          # capabilities 원본 위에 덧붙이는 추가 규칙 (<스킬명>.md를 sync 시 LOCAL.md로 복사)
 ├── providers/         # 연결할 에이전트 설정 (<id>.json 파일 추가만으로 확장)
 ├── bin/skills-hub.mjs # 크로스플랫폼 Node CLI (Windows Junction, macOS/Linux Symlink)
+├── lib/router.mjs     # 선택 기능: 스킬 그래프 인덱싱 및 검색 엔진
+├── docs/              # 동작 구조 다이어그램 및 상세 문서
 ├── external.json      # capabilities/에 내려받을 외부 Git 스킬 목록
 └── global.json        # 전역 동기화에서 제외할 스킬 목록 (프로젝트 전용 관리용)
 
@@ -38,7 +47,7 @@ skills-hub/
 | `providers/` | 에이전트별 경로 정의 (`antigravity.json`, `claude.json`, `codex.json`, `agents.json`) | O |
 | `~/.secrets/skills/<스킬명>.json` | API 키, 개인 경로, 사내 도메인 등 로컬 설정 (OS 환경변수 우선) | X (저장소 밖) |
 
-## 사용법
+## 기본 사용법
 
 ### 1. 외부 스킬 설치와 업데이트 (`external.json`)
 ```bash
@@ -74,12 +83,11 @@ skills-hub secrets                 # ~/.secrets/skills/<스킬명>.json 누락 �
 skills-hub import <스킬명>         # 로컬 스킬을 preferences/로 통합 (--cap 옵션으로 capabilities 지정 가능)
 ```
 
-## 스킬 목록 (20개)
+## 스킬 목록 (19개)
 
-### `preferences/` (직접 관리하는 워크플로우, 5개)
+### `preferences/` (직접 관리하는 워크플로우, 4개)
 | 스킬명 | 설명 | 로컬 설정 (`~/.secrets/skills/`) |
 | :--- | :--- | :--- |
-| `eval-fail-dataset` | 평가 결과에서 실패 행을 유형별로 모아 LangWatch 데이터셋 생성 | `eval-fail-dataset.json` |
 | `langflow-flow-edit` | Langflow 커스텀 컴포넌트 수정, 빌드, trace 조회 | `langflow-flow-edit.json` |
 | `langflow-release` | Langflow dev 환경에서 prod 환경으로 배포하는 파이프라인 실행 링크 생성 | `langflow-release.json` |
 | `nipa-billing` | AI 구독 결제내역 수집, 엑셀 업데이트, 회신 ZIP 생성 | `nipa-billing.json` |
@@ -103,3 +111,22 @@ skills-hub import <스킬명>         # 로컬 스킬을 preferences/로 통합 
 | `product-design` | 인터랙션, 복구 가능성, 상태 설계 등 프로덕트 UX 가이드 | [mblode/agent-skills](https://github.com/mblode/agent-skills) |
 | `ui-design` | React, Next, Tailwind UI 설계 및 결함 점검 가이드 | [mblode/agent-skills](https://github.com/mblode/agent-skills) |
 | `ui-verification` | 포커스, 오버플로우, 테마, 성능 등 브라우저 UI 검증 | [mblode/agent-skills](https://github.com/mblode/agent-skills) |
+
+## 선택 기능: 스킬 탐색 도우미 (Graph Router)
+
+스킬이 많아져 작업마다 직접 고르기 번거로울 때 켜서 쓰는 선택 기능입니다.
+임베딩 서버를 연결하면 지금 요청에 맞는 스킬과 함께 쓰면 좋은 연관 스킬을 그래프로 찾아줍니다.
+기본 동기화(`install`, `sync`, `use`)는 이 기능 없이도 그대로 동작합니다.
+
+### 1. 임베딩 설정
+[docs/graph-of-skills.example.json](docs/graph-of-skills.example.json)을 `~/.secrets/skills/graph-of-skills.json`으로 복사해 OpenAI 호환 임베딩 엔드포인트와 키를 입력합니다. (OS 환경변수가 있으면 파일보다 우선 적용됩니다.)
+
+### 2. 인덱싱과 검색
+```bash
+skills-hub index                                 # 스킬 임베딩 및 의존성 그래프 생성 (.gos-index.json)
+skills-hub query "결제 영수증 엑셀 정리"         # 작업에 맞는 상위 스킬과 연관 스킬 조회
+skills-hub query "UI 개선 후 검증" --bundle      # 상위 스킬의 SKILL.md 본문과 경로를 묶어 출력
+skills-hub graph                                 # 생성된 의존성 및 연관 관계 그래프 확인 (--json 지원)
+```
+
+동작 원리, 임베딩 구성, 원본 `graph-of-skills`와의 차이는 [Skill Graph Router 동작 원리](docs/skill-graph.md) 문서에 정리했습니다.
