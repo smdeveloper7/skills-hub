@@ -1,0 +1,16 @@
+{
+  "viewer_url": "https://viewer.example.org",
+  "repo_dir": "~/path/to/docs-viewer",
+  "projects": [
+    {
+      "name": "Training",
+      "project_id": "11111111111111111111111111111111",
+      "upload_profile": "~/.secrets/skills/docs-viewer-api/training.env"
+    },
+    {
+      "name": "Research",
+      "project_id": "22222222222222222222222222222222",
+      "upload_profile": "~/.secrets/skills/docs-viewer-api/research.env"
+    }
+  ]
+}
