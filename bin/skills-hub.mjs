@@ -14,7 +14,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { buildSkillIndex, querySkillIndex, loadSkillGraph } from "../lib/router.mjs";
+import { buildSkillIndex, querySkillIndex, loadSkillGraph, applyAutoGroupsToDisk } from "../lib/router.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -283,6 +283,7 @@ Usage: skills-hub <command> [args] [options]
 [Skill Graph Router] (~/.secrets/skills/graph-of-skills.json)
   index                                  Build skill dependency & embedding graph (.gos-index.json)
   query "<text>" [--top N] [--bundle] [--json]  Retrieve top relevant skills via graph router
+  groups [--apply] [--json]              Show manual & auto-labeled skill groups (--apply saves to groups/*.json)
   graph [--json]                         Inspect skill graph nodes and edges`);
 }
 
@@ -776,6 +777,7 @@ let dryRun = false;
 let forceReplace = false;
 let useJson = false;
 let useBundle = false;
+let applyFlag = false;
 let topN = 4;
 let importCat = "pref";
 let projectDir = process.cwd();
@@ -787,6 +789,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (a === "--force" || a === "-f") forceReplace = true;
   else if (a === "--json") useJson = true;
   else if (a === "--bundle") useBundle = true;
+  else if (a === "--apply") applyFlag = true;
   else if ((a === "--top" || a === "-k") && i + 1 < argv.length) topN = Number(argv[++i]) || 4;
   else if (a === "--cap" || a === "--capability") importCat = "cap";
   else if (a === "--pref" || a === "--preference") importCat = "pref";
@@ -841,8 +844,35 @@ switch (cmd) {
     const { indexPath, indexData } = await buildSkillIndex(P.hubRoot, skills);
     const depCount = indexData.edges.filter((e) => e.type === "depends_on").length;
     const relCount = indexData.edges.filter((e) => e.type === "related_to").length;
+    const grpCount = (indexData.groups || []).filter((g) => g.id !== "standalone").length;
     console.log(`Built ${indexPath}`);
-    console.log(`Model: ${indexData.model} (dim=${indexData.dim}) | Nodes: ${indexData.nodes.length} | Edges: ${depCount} depends_on, ${relCount} related_to (threshold=${indexData.semanticThreshold})`);
+    console.log(`Model: ${indexData.model} (dim=${indexData.dim}) | Nodes: ${indexData.nodes.length} | Groups: ${grpCount} | Edges: ${depCount} depends_on, ${relCount} related_to (threshold=${indexData.semanticThreshold})`);
+    break;
+  }
+  case "groups": {
+    if (applyFlag) {
+      const written = applyAutoGroupsToDisk(P.hubRoot);
+      if (!written.length) {
+        console.log("No new auto-labeled groups to write.");
+      } else {
+        for (const w of written) console.log(`  [${w.action.toUpperCase()}] ${w.file}`);
+      }
+      break;
+    }
+    const g = loadSkillGraph(P.hubRoot);
+    if (useJson) {
+      console.log(JSON.stringify(g.groups, null, 2));
+    } else {
+      console.log(`=== Skill Groups (${g.groups.length} groups | model=${g.model}) ===\n`);
+      for (const grp of g.groups) {
+        console.log(`[${grp.id}] (${grp.source}) — ${grp.label}`);
+        console.log(`  members (${grp.members.length}): ${grp.members.join(", ")}`);
+        if (grp.autoAdded?.length && grp.source === "manual") {
+          console.log(`  auto-added: ${grp.autoAdded.map((a) => `${a.name}(${a.similarity})`).join(", ")}`);
+        }
+      }
+      console.log("\nTip: Run 'skills-hub groups --apply' to save auto-discovered groups into groups/*.json");
+    }
     break;
   }
   case "query": {

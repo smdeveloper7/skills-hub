@@ -1,0 +1,5 @@
+{
+  "gitlab_url": "https://<your-gitlab-host>",
+  "token_env_file": "/path/to/.gitlab-auth/token.env",
+  "token_env_key": "GITLAB_TOKEN"
+}

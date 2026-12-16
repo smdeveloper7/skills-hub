@@ -83,11 +83,12 @@ skills-hub secrets                 # ~/.secrets/skills/<스킬명>.json 누락 �
 skills-hub import <스킬명>         # 로컬 스킬을 preferences/로 통합 (--cap 옵션으로 capabilities 지정 가능)
 ```
 
-## 스킬 목록 (19개)
+## 스킬 목록 (20개)
 
-### `preferences/` (직접 관리하는 워크플로우, 4개)
+### `preferences/` (직접 관리하는 워크플로우, 5개)
 | 스킬명 | 설명 | 로컬 설정 (`~/.secrets/skills/`) |
 | :--- | :--- | :--- |
+| `git-commit-mr` | GitLab 인증, 커밋 메시지, MR/PR 작성 및 push 경계 규칙 | `git-commit-mr.json` |
 | `langflow-flow-edit` | Langflow 커스텀 컴포넌트 수정, 빌드, trace 조회 | `langflow-flow-edit.json` |
 | `langflow-release` | Langflow dev 환경에서 prod 환경으로 배포하는 파이프라인 실행 링크 생성 | `langflow-release.json` |
 | `nipa-billing` | AI 구독 결제내역 수집, 엑셀 업데이트, 회신 ZIP 생성 | `nipa-billing.json` |
