@@ -14,6 +14,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { buildSkillIndex, querySkillIndex, loadSkillGraph } from "../lib/router.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -277,7 +278,12 @@ Usage: skills-hub <command> [args] [options]
   list | ls                              Show skills table (type/src/scope/providers)
   status                                 list + secrets check + untracked + git status
   secrets                                Check ~/.secrets/skills/<skill>.json
-  import <skill> [--cap|--pref]          Import local skill into hub (default: pref)`);
+  import <skill> [--cap|--pref]          Import local skill into hub (default: pref)
+
+[Skill Graph Router] (~/.secrets/skills/graph-of-skills.json)
+  index                                  Build skill dependency & embedding graph (.gos-index.json)
+  query "<text>" [--top N] [--bundle] [--json]  Retrieve top relevant skills via graph router
+  graph [--json]                         Inspect skill graph nodes and edges`);
 }
 
 async function cmdExternalFetch(P, skillFilter, forceUpdate, dryRun) {
@@ -769,6 +775,8 @@ const argv = process.argv.slice(2);
 let dryRun = false;
 let forceReplace = false;
 let useJson = false;
+let useBundle = false;
+let topN = 4;
 let importCat = "pref";
 let projectDir = process.cwd();
 const pos = [];
@@ -778,6 +786,8 @@ for (let i = 0; i < argv.length; i++) {
   if (a === "--dry-run" || a === "-n") dryRun = true;
   else if (a === "--force" || a === "-f") forceReplace = true;
   else if (a === "--json") useJson = true;
+  else if (a === "--bundle") useBundle = true;
+  else if ((a === "--top" || a === "-k") && i + 1 < argv.length) topN = Number(argv[++i]) || 4;
   else if (a === "--cap" || a === "--capability") importCat = "cap";
   else if (a === "--pref" || a === "--preference") importCat = "pref";
   else if ((a === "--project" || a === "-p") && i + 1 < argv.length) projectDir = argv[++i];
@@ -825,6 +835,55 @@ switch (cmd) {
     break;
   }
   case "import": cmdImport(P, pos[1], importCat); break;
+  case "index": {
+    const skills = getAllHubSkills(P);
+    console.log(`=== skills-hub index (${skills.length} skills) ===`);
+    const { indexPath, indexData } = await buildSkillIndex(P.hubRoot, skills);
+    const depCount = indexData.edges.filter((e) => e.type === "depends_on").length;
+    const relCount = indexData.edges.filter((e) => e.type === "related_to").length;
+    console.log(`Built ${indexPath}`);
+    console.log(`Model: ${indexData.model} (dim=${indexData.dim}) | Nodes: ${indexData.nodes.length} | Edges: ${depCount} depends_on, ${relCount} related_to (threshold=${indexData.semanticThreshold})`);
+    break;
+  }
+  case "query": {
+    const q = pos.slice(1).join(" ").trim();
+    if (!q) {
+      console.error('Usage: skills-hub query "<task description>" [--top N] [--bundle] [--json]');
+      process.exit(1);
+    }
+    const out = await querySkillIndex(P.hubRoot, q, { topN, bundle: useBundle });
+    if (useJson) {
+      console.log(JSON.stringify(out, null, 2));
+    } else if (useBundle) {
+      console.log(out.bundle);
+    } else {
+      console.log(`Query: "${out.query}" (model: ${out.model})\n`);
+      console.log(`${"#".padEnd(3)} ${"SKILL".padEnd(21)} ${"TYPE".padEnd(5)} ${"SCORE".padEnd(7)} ${"COS".padEnd(7)} WHY`);
+      console.log("-".repeat(72));
+      out.results.forEach((r, i) => {
+        console.log(
+          `${String(i + 1).padEnd(3)} ${r.name.padEnd(21)} ${r.category.padEnd(5)} ${r.score.toFixed(3).padEnd(7)} ${r.cosine.toFixed(3).padEnd(7)} ${r.reason}`,
+        );
+      });
+    }
+    break;
+  }
+  case "graph": {
+    const g = loadSkillGraph(P.hubRoot);
+    if (useJson) {
+      console.log(JSON.stringify(g, null, 2));
+    } else {
+      console.log(`=== Skill Graph (${g.nodes.length} nodes, ${g.edges.length} edges | model=${g.model}) ===\n`);
+      const deps = g.edges.filter((e) => e.type === "depends_on");
+      const rels = g.edges.filter((e) => e.type === "related_to");
+      console.log(`[depends_on (${deps.length})]`);
+      if (!deps.length) console.log("  (none)");
+      for (const e of deps) console.log(`  ${e.from} --> ${e.to}`);
+      console.log(`\n[related_to (${rels.length}, cosine >= ${g.semanticThreshold})]`);
+      for (const e of rels) console.log(`  ${e.from} <-> ${e.to} (${e.weight})`);
+    }
+    break;
+  }
   default:
     if (pos[1]?.toLowerCase() === "sync") cmdSync(P, pos[0], dryRun, forceReplace);
     else {

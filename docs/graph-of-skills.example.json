@@ -1,0 +1,9 @@
+{
+  "OPENAI_BASE_URL": "https://<your-embedding-host>/v1",
+  "OPENAI_API_KEY": "<your-api-key>",
+  "GOS_EMBEDDING_MODEL": "e5-multilingual-large",
+  "GOS_EMBEDDING_DIM": 1024,
+  "QUERY_PREFIX": "query: ",
+  "PASSAGE_PREFIX": "passage: ",
+  "MAX_PASSAGE_CHARS": 620
+}

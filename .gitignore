@@ -12,6 +12,7 @@ node_modules/
 !.env.example
 *.local.json
 LOCAL.md
+.gos-index.json
 
 # External capability skills managed via external.json (`skills-hub install`)
 capabilities/*
