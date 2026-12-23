@@ -89,7 +89,7 @@ skills-hub import <스킬명>         # 로컬 스킬을 preferences/로 통합 
 | 스킬명 | 설명 | 로컬 설정 (`~/.secrets/skills/`) |
 | :--- | :--- | :--- |
 | `docs-viewer-api` | Docs Viewer 게시글 등록, 검색, 수정, 숨김 및 복구 | `docs-viewer-api.json` |
-| `into` | 저장소, 논문, 영상, 문서 등 자료별 설명 뼈대 (원본 [jha0313/skills_repo](https://github.com/jha0313/skills_repo/tree/main/into)에서 pr·community-post·skill 포맷 제외) | - |
+| `into` | 저장소, 논문, 영상, 문서 등 자료별 설명 뼈대. 기본 말투 ASD-STE100 ([preferences/into/README.md](preferences/into/README.md)) | - |
 | `langflow-flow-edit` | Langflow 커스텀 컴포넌트 수정, 빌드, trace 조회 | `langflow-flow-edit.json` |
 | `langflow-release` | Langflow dev 환경에서 prod 환경으로 배포하는 파이프라인 실행 링크 생성 | `langflow-release.json` |
 | `nipa-billing` | AI 구독 결제내역 수집, 엑셀 업데이트, 회신 ZIP 생성 | `nipa-billing.json` |
