@@ -4,10 +4,53 @@ Antigravity, Claude Code, Codex, Agents 표준(`.agents`) 등 여러 AI 코딩 �
 
 ## 동작 구조
 
-![skills-hub 동작 구조](docs/architecture.svg)
+<img src="docs/architecture.png" alt="skills-hub 동작 구조" width="880">
 
 기본 기능은 스킬을 한 곳에 모아 각 에이전트에 링크하는 일입니다.
 외부 API 키 없이 동작하며, 스킬 수가 많아졌을 때만 선택 기능인 스킬 탐색 도우미(Graph Router)를 켜서 필요한 스킬을 그래프로 찾을 수 있습니다.
+
+<details>
+<summary>흐름별 동작 (1~9)</summary>
+
+아키텍처 그림의 번호 배지는 아래 흐름 번호입니다.
+
+**흐름 1. 허브 위치 정하기 (모든 명령 공통)**
+
+<img src="docs/flows/flow-1.png" alt="흐름 1. 허브 위치 정하기 (모든 명령 공통)" width="636">
+
+**흐름 2. 외부 스킬 설치·갱신 (`install`, `update`)**
+
+<img src="docs/flows/flow-2.png" alt="흐름 2. 외부 스킬 설치·갱신 (install, update)" width="636">
+
+**흐름 3. 전역 동기화 (`sync`)**
+
+<img src="docs/flows/flow-3.png" alt="흐름 3. 전역 동기화 (sync)" width="636">
+
+**흐름 4. 전역 켜기·끄기 (`enable`, `disable`)**
+
+<img src="docs/flows/flow-4.png" alt="흐름 4. 전역 켜기·끄기 (enable, disable)" width="856">
+
+**흐름 5. 프로젝트 연결 (`use`, `unuse`, `project list`)**
+
+<img src="docs/flows/flow-5.png" alt="흐름 5. 프로젝트 연결 (use, unuse, project list)" width="856">
+
+**흐름 6. 프로바이더 관리 (`providers`, `provider enable|disable`)**
+
+<img src="docs/flows/flow-6.png" alt="흐름 6. 프로바이더 관리 (providers, provider enable|disable)" width="636">
+
+**흐름 7. 점검 (`list`, `secrets`, `status`)**
+
+<img src="docs/flows/flow-7.png" alt="흐름 7. 점검 (list, secrets, status)" width="856">
+
+**흐름 8. 가져오기 (`import`)**
+
+<img src="docs/flows/flow-8.png" alt="흐름 8. 가져오기 (import)" width="636">
+
+**흐름 9. 선택: Graph Router (`index`, `query`, `graph`)**
+
+<img src="docs/flows/flow-9.png" alt="흐름 9. 선택: Graph Router (index, query, graph)" width="856">
+
+</details>
 
 ## 빠른 시작
 
