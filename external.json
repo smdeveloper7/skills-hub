@@ -83,12 +83,6 @@
       "repo": "https://github.com/mblode/agent-skills.git",
       "subpath": "skills/ui-verification",
       "commit": "f0b5cd4fc28a3598ecc01a8e480ea64c8a92d0c3"
-    },
-    {
-      "name": "visualize",
-      "repo": "https://github.com/careerhackeralex/visualize.git",
-      "subpath": "skills/visualize",
-      "commit": "301077038e988088f720e8f6452c8c8e8cbea6f1"
     }
   ]
 }
