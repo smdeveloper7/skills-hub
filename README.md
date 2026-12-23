@@ -83,18 +83,19 @@ skills-hub secrets                 # ~/.secrets/skills/<스킬명>.json 누락 �
 skills-hub import <스킬명>         # 로컬 스킬을 preferences/로 통합 (--cap 옵션으로 capabilities 지정 가능)
 ```
 
-## 스킬 목록 (20개)
+## 스킬 목록 (22개)
 
-### `preferences/` (직접 관리하는 워크플로우, 5개)
+### `preferences/` (직접 관리하는 워크플로우, 6개)
 | 스킬명 | 설명 | 로컬 설정 (`~/.secrets/skills/`) |
 | :--- | :--- | :--- |
 | `docs-viewer-api` | Docs Viewer 게시글 등록, 검색, 수정, 숨김 및 복구 | `docs-viewer-api.json` |
+| `into` | 저장소, 논문, 영상, 문서 등 자료별 설명 뼈대. 기본 말투 ASD-STE100 ([preferences/into/README.md](preferences/into/README.md)) | - |
 | `langflow-flow-edit` | Langflow 커스텀 컴포넌트 수정, 빌드, trace 조회 | `langflow-flow-edit.json` |
 | `langflow-release` | Langflow dev 환경에서 prod 환경으로 배포하는 파이프라인 실행 링크 생성 | `langflow-release.json` |
 | `nipa-billing` | AI 구독 결제내역 수집, 엑셀 업데이트, 회신 ZIP 생성 | `nipa-billing.json` |
 | `notion-todo` | Notion 할일 및 루틴 DB 조회, 추가, 동기화, 중복 정리 | `notion-todo.json` |
 
-### `capabilities/` (범용 기술 및 도구 가이드, 15개, `external.json` 참조)
+### `capabilities/` (범용 기술 및 도구 가이드, 16개, `external.json` 참조)
 | 스킬명 | 설명 | 출처 |
 | :--- | :--- | :--- |
 | `anatomy` | 기술 개념을 아이소메트릭 SVG 도식으로 시각화 | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) |
@@ -112,6 +113,7 @@ skills-hub import <스킬명>         # 로컬 스킬을 preferences/로 통합 
 | `product-design` | 인터랙션, 복구 가능성, 상태 설계 등 프로덕트 UX 가이드 | [mblode/agent-skills](https://github.com/mblode/agent-skills) |
 | `ui-design` | React, Next, Tailwind UI 설계 및 결함 점검 가이드 | [mblode/agent-skills](https://github.com/mblode/agent-skills) |
 | `ui-verification` | 포커스, 오버플로우, 테마, 성능 등 브라우저 UI 검증 | [mblode/agent-skills](https://github.com/mblode/agent-skills) |
+| `visualize` | 내용을 슬라이드, 대시보드, 구조도 등 HTML 한 장으로 시각화 | [careerhackeralex/visualize](https://github.com/careerhackeralex/visualize) |
 
 ## 선택 기능: 스킬 탐색 도우미 (Graph Router)
 

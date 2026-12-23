@@ -1,3 +1,7 @@
 {
-  "exclude": []
+  "exclude": [
+    "diagram-design",
+    "drawio-skill",
+    "kami"
+  ]
 }
